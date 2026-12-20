@@ -1,0 +1,4 @@
+interface:
+  display_name: "SEO & GEO Optimizer"
+  short_description: "Google ve ChatGPT görünürlüğünü incele ve ölç"
+  default_prompt: "$seo-geo-optimizer ile sitemi Google ve ChatGPT aramaları için denetle, en önemli üç düzeltmeyi kanıtlarıyla sırala."
