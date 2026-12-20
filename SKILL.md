@@ -1,11 +1,46 @@
 ---
 name: seo-geo-optimizer
-description: Audit and improve local SEO, Google Maps and generative engine optimization (GEO) for ChatGPT Search and Google AI results. Use for AI recommendations, brand citations, crawler access, service pages, business profiles and measuring search-driven leads. Türkçe tetikleyiciler arasında yerel SEO, ChatGPT bizi nasıl önerir ve yapay zekâ görünürlüğü bulunur.
+description: Build and optimize premium responsive websites with art direction, 3D CGI product storytelling, scroll animation, blogs, technical and local SEO, ChatGPT Search visibility (GEO), and conversion measurement. Use for site oluşturma, kaydırmalı web tasarımı, içerik kümeleri, blog üretimi, SEO denetimi and AI brand citations.
 ---
 
 # SEO & GEO Optimizer
 
 Kullanıcının dilinde yanıt ver. İstenen kapsamı koru. Tek bir tarama sorusu için tam pazarlama planı üretme. Sıralama, öneri ve sonuç süresi vaat etme.
+
+## İstenen işi seç
+
+- **Yeni site veya yeniden tasarım.** Kullanıcı yapım istiyorsa çalışan sayfaları, kaynak dosyalarını ve test sonucunu teslim et. Mevcut projede önce uygulama çatısını, URL sözleşmelerini, analiz etiketlerini, form davranışlarını ve içerik modelini incele. Uygulama için aşağıdaki tasarım ve doğrulama adımlarını kullan.
+- **Blog, içerik planı veya rekabet analizi.** [İçerik çalışma rehberini](references/editorial.md) oku. Sorgu → niyet → URL → kanıt → sonraki adım haritası çıkar. Yazı isteniyorsa başlık listesinin ötesine geçip yayınlanabilir metinleri ve iç bağlantıları tamamla.
+- **Optimizasyon.** Kanıtı topla ve talep edilen düzeltmeleri kaynakta uygula. Denetim istenirse bulgu, öneri ve kabul testi ver. Yeni siteye geçişi zorunlu tutma. Yalnızca görünürlük ölçümü için aşağıdaki ölçüm bölümünü kullan.
+
+## Siteyi tasarla ve üret
+
+1. Tek birincil eylem ve bunu destekleyecek somut kanıtı seç. Markaya özgü tipografi, malzeme, ışık, boşluk ve hareket yönünü belirle. Teknoloji markası için sade bir stüdyo sahnesi, yayın için güçlü bir yazı düzeni, yerel hizmet için gerçek iş örnekleri ve erişilebilir iletişim kullan. Referans markanın logosunu, sloganını ve sayfa düzenini kopyalama.
+2. İlk ekranda ürün veya hizmet, değer önerisi ve çalışır CTA birlikte anlaşılmalı. Ürünü yakından inceleme, karşılaştırma ve karar verme eylemlerini gerçek içerik bağlasın. Mobilde en önemli eylemi başparmak erişiminde tut. Devam eden her sahne yeni bir bilgi göstermeli.
+3. CGI hedefinde gerçek geometri veya uygun lisanslı model, yumuşak ana ışık, kenar yansıması, metal ve kumaş için ayrı yüzeyler, tutarlı ölçek ve gölge kur. Kaydırmayı gerekçeli kamera konumlarına bağla. Örnek akışta silüet → malzeme detayı → bileşenlerin ayrılması görülür. Bir fotoğrafı döndürmeyi 3B modelleme olarak tanıtma. Hizmet veya yazılım sitesinde gerçek arayüz ve iş akışını sahnele.
+4. Kaydırmayı kilitleme. Ürün kontrolü sayfanın düşey kaydırmasını engellemesin. Klavye, görünür odak, dokunma, azaltılmış hareket ve WebGL devre dışıyken statik sunumu destekle. Ana metni ve bağlantıları ilk HTML'de tut. Ekran dışı sahneleri durdur. Gereksiz sürekli çizimden kaçın. Ağır medyayı aşamalı yükle ve alanını baştan ayır.
+5. Her yeni marka için örnek metni, tasarım dilini, görsel, CTA, makale, etiket, renk ve iddiaları değiştir. Kurgusal Sonora detaylarını gerçek projeye taşıma. İçerik veya proje türü farklıysa özgün bileşenler kodla. Bir ürün modelinin her sektörü karşılamasını bekleme.
+
+### Çalıştırılabilir başlangıç projesi
+
+Statik ürün sitesi uygunsa beceri kökünden aşağıdaki araçları kullan. Proje ve çıktı yollarını kullanıcının çalışma alanında seç.
+
+```sh
+python scripts/studio.py init proje
+python scripts/studio.py build proje/project.json dist
+python scripts/audit.py dist --origin https://sonora.example --preview
+```
+
+[Proje dosyası](assets/project.json) içerik sözleşmesidir. İki anlatım sahnesi, en az iki bağlantılı yazı, ayrı sayfa adresleri ve ayrıntı penceresi üretir. Gerçek görsel için proje klasöründeki PNG, WebP, AVIF veya JPG dosya adını `media` alanına yaz. 3B kulaklık için `headphones` seçeneği Three.js paketini indirip doğrular. Çevrimdışı derlemede `--archive three-0.160.1.tgz` kullan. [Hareket kodunu](assets/motion.js) ve [stilleri](assets/skin.css) proje kopyasında düzenle. Yeni sayfa tiplerini kaynak şablonda veya mevcut uygulamanın kendi rotalarında oluştur. Dolu çıktı dizinini silmeden yeni bir hedef seç.
+
+Örnek alan adında noindex bilinçli olarak açıktır. Canlı kök adresini `origin` alanına koyduktan sonra yeniden derle. Gerçek alan adına geçmeden örnek metinleri ve verileri doğrula. Mevcut sunucuda robots kurallarını, izinleri ve önceki URL'leri koru. Uygulama alt dizine kurulacaksa üreticinin kök URL varsayımını uyarla.
+
+### Test ve kabul
+
+- [Statik denetleyiciyi](scripts/audit.py) `python scripts/audit.py dist --origin https://site.com` ile çalıştır. Önizleme dışında noindex hata sayılır. Kırık bağlantı, erişilemeyen sayfa, yinelenen başlık, farklı canonical, JSON-LD ve sitemap bulgularını kontrol et. Araç HTML dosyalarını inceler. Sunucu yönlendirmelerini, özel rotaları, gerçek dizin durumunu ve zengin sonuç uygunluğunu ayrıca doğrula.
+- Aynı döneme ait UTF-8 `query,page,clicks,impressions,position` CSV'sini `--queries sorgular.csv` ile ekle. Birleştirilmiş satırların konumları gösterime göre ağırlıklandırılır. Ortak sorgu bir araştırma sinyalidir. Veriye dayanmadan sayfa birleştirme.
+- En az bir küçük telefon ve masaüstünde ilk ekranı, sahne geçişlerini ve son bölümü görsel incele. Tüm CTA, diyalog, form, makale ve geri dönüş akışlarını çalıştır. Klavye ve azaltılmış hareketi dene. WebGL hatasını simüle et. Görsel çakışma, kaydırma tuzağı, boş kontrol veya kaynak hatası varsa düzelt ve tekrar çalıştır.
+- Erişim varsa Lighthouse laboratuvar sonuçlarını ve gerçek kullanıcıların LCP, INP, CLS verisini ayrı sun. Performans sorunlarını ölçümle önceliklendir. Ölçülmeyen bir puanı raporlama.
 
 ## Hedefi ve kanıtı belirle
 
