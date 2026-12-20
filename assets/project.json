@@ -1,0 +1,124 @@
+{
+  "brand": "Sonora",
+  "name": "Forma 01",
+  "origin": "https://sonora.example",
+  "accent": "#fa5016",
+  "media": "headphones",
+  "alt": "Grafit renkli Forma 01 kulak üstü kulaklık",
+  "category": "Kablosuz kulaklık",
+  "title": "Forma 01 – Kablosuz kulak üstü kulaklık | Sonora",
+  "description": "Sonora Forma 01 kulak üstü kulaklığı üç boyutlu inceleyin. Renkleri karşılaştırın, ses sahnesini deneyin ve tasarım notlarını okuyun.",
+  "lead": "Dışarıyı sessize al. En sevdiğin parçanın içinde daha önce duymadığın ayrıntıları keşfet.",
+  "finishes": [
+    "Grafit",
+    "Kum",
+    "Gece mavisi"
+  ],
+  "cta": [
+    "Teknik özellikler",
+    "#details"
+  ],
+  "specs": [
+    [
+      "Tasarım",
+      "Kapalı, kulak üstü"
+    ],
+    [
+      "Gövde",
+      "Alüminyum"
+    ],
+    [
+      "Kontrol",
+      "Mekanik ses kadranı"
+    ],
+    [
+      "Kulak yastıkları",
+      "Değiştirilebilir"
+    ],
+    [
+      "Renkler",
+      "Grafit, Kum, Gece mavisi"
+    ]
+  ],
+  "chapters": [
+    [
+      "01 / Konfor",
+      "Hafif bir dokunuş.",
+      "Geniş baş bandı ve yumuşak yastıklar, başına temas eden yüzeyi genişletiyor. Yastıklar eskidiğinde gövdeden ayrılıp değiştirilebiliyor.",
+      "Yastık rehberi",
+      "kulaklik-yastigi"
+    ],
+    [
+      "02 / Akustik",
+      "Sesin iç yüzü.",
+      "Kapağın altına bak. Bakır bobinin hareketi diyaframa iletilir. Diyaframın titreştirdiği hava, kulağına ulaşan sesi oluşturur.",
+      "Teknik özellikler",
+      "#details"
+    ]
+  ],
+  "posts": [
+    {
+      "slug": "kulaklik-yastigi",
+      "tag": "Bakım",
+      "title": "Kulaklık yastığı ne zaman değiştirilmeli?",
+      "intro": "Bir yastık sürekli basık kalıyor, çatlıyor veya kulağın çevresini artık eşit kapatmıyorsa değişim zamanı gelmiş olabilir. Önce oturuşu kontrol et.",
+      "sections": [
+        [
+          "İki tarafı yan yana kontrol et",
+          "Kulaklığı çıkar ve yastıkların eski biçimine dönmesini bekle. Sağ ve sol arasındaki yükseklik farkına, açılmış dikişlere ve yüzeydeki dökülmelere bak. Tek noktadaki kalıcı bir çöküntü, o bölgede boşluk bırakabilir."
+        ],
+        [
+          "Bas azalınca önce neye bakmalı?",
+          "Bildiğin bir kaydı düşük ve sabit ses düzeyinde dinle. Saçını kulaklığın kenarından çek ve baş bandını bir kademe değiştir. Gözlük sapının açtığı küçük bir boşluk bile duyduğun bası etkileyebilir. Oturuşu düzeltince ses geri geliyorsa hemen yeni yastık sipariş etme."
+        ],
+        [
+          "Doğru parçayı seç",
+          "Model ve sürüm kodunu kontrol et. Dış çapı aynı görünen iki yastığın bağlantı halkası, iç derinliği ve malzemesi farklı olabilir. Üreticinin uyum listesine bak. Sabitlenmiş bir parçayı zorlayarak sökme."
+        ]
+      ],
+      "related": "acik-kapali"
+    },
+    {
+      "slug": "acik-kapali",
+      "tag": "Dinleme rehberi",
+      "title": "Açık mı, kapalı mı? Ortamına göre seçim yap.",
+      "intro": "Paylaşılan bir masada dışarıya daha az ses vermek istiyorsan kapalı gövdeyle başla. Sessiz bir odada dinliyorsan açık tasarımı da denemeye değer.",
+      "sections": [
+        [
+          "Sabah trende",
+          "Kapalı kulaklığın dış kabuğu, kulağınla çevren arasında fiziksel bir engel oluşturur. Ne kadar ses kestiği yastığın oturuşuna ve çevredeki sesin türüne bağlıdır. Aktif gürültü engelleme ise ayrı bir özelliktir."
+        ],
+        [
+          "Öğleden sonra ortak masada",
+          "Bir arkadaşından normal dinleme düzeyinde yakındaki bir koltukta oturmasını iste. Parçanın ritmini veya sözlerini ayırt edebiliyor mu? Bu deneme, dışarı sızan ses hakkında kendi kulağından alamayacağın bir bilgi verir."
+        ],
+        [
+          "Akşam evde",
+          "Açık gövdede kulaklığın arkasından hava ve ses geçebilir. İki tasarımı da aynı kayıtta benzer ses yüksekliğinde karşılaştır. Vokalin konumuna ve arka plandaki enstrümanları ne kadar rahat takip ettiğine dikkat et."
+        ]
+      ],
+      "related": "ses-sahnesi"
+    },
+    {
+      "slug": "ses-sahnesi",
+      "tag": "Ses günlüğü",
+      "title": "Bir kaydın içindeki mesafeyi nasıl duyarsın?",
+      "intro": "Ses sahnesi, dinlerken seslere atfettiğin genişlik ve derinlik hissidir. Tanıdık bir kaydın kısa bir bölümünü üç kez dinleyerek bu hissi inceleyebilirsin.",
+      "sections": [
+        [
+          "Önce merkezi bul",
+          "Az enstrümanlı, vokalli bir bölüm seç. Telefonundaki denge ayarını ortala. Gözlerini kapat ve vokalin konumuna odaklan. Başının ortasında mı, biraz önde mi, yoksa bir yana yakın mı hissediyorsun?"
+        ],
+        [
+          "Sonra kenarları izle",
+          "Aynı bölümü yeniden başlat. Bu kez gitarı, küçük bir vurmalı çalgıyı ya da geri vokali takip et. Merkezdeki ana ses ile kenardaki ses arasındaki boşluğu hayal et. Bir enstrüman yer değiştiriyorsa hareketi kesintisiz izleyebiliyor musun?"
+        ],
+        [
+          "Son olarak kuyruğu dinle",
+          "Bir nota biterken odada kalan yankıya dikkat et. Sesin ilk anıyla geriye kalan yansımalar arasındaki ilişki, mesafe algına katkıda bulunur. İkinci bir kayıtla deneyi tekrarla. Sahnenin bir kısmı doğrudan kaydın ve miksin içindedir."
+        ]
+      ],
+      "related": "kulaklik-yastigi"
+    }
+  ]
+}
