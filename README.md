@@ -1,45 +1,60 @@
-# SEO & GEO Optimizer
+# SEO & GEO Optimizer · Studio
 
-Google'da bulunmak ve ChatGPT'de önerilmek isteyen işletmeler için Türkçe bir Codex becerisi. Bir siteyi inceler, müşterilerin sorularıyla sayfaları eşleştirir ve hangi değişikliğin nasıl sınanacağını gösterir.
+Türkçe bir Codex becerisi. Kaydırdıkça parçalarına ayrılan bir ürün modeli, bağlantılı blog yazıları, teknik SEO denetimi ve ChatGPT görünürlük ölçümünü aynı projede bir araya getirir.
 
-> **Örnek** · “Kadıköy'de cumartesi fren ayarı yapan bisikletçi önerir misin?” sorusu için mağazanın açık olması yeterli bilgi vermeyebilir. Servisin cumartesi çalıştığı, randevu koşulları ve teslim süresi ayrı ayrı doğrulanır.
+## İlk deneme
 
-## Kullanım
-
-[SKILL.md](SKILL.md) dosyasını içeren klasörü `seo-geo-optimizer` adıyla Codex'in beceri dizinine kopyala. Varsayılan konum `~/.codex/skills/seo-geo-optimizer/`. Yeni bir Codex sohbetinde aşağıdaki örneklerden birini kendi sitene uyarla.
-
-```text
-$seo-geo-optimizer https://example.com için ChatGPT Search erişimini ve Google görünürlüğünü incele. İlk üç düzeltmeyi kanıt ve testleriyle ver.
-```
-
-```text
-$seo-geo-optimizer Kadıköy'deki bisiklet atölyem için beş markasız müşteri sorusu hazırla. Mevcut sayfalarla eşleştir ve en önemli sayfa için bir taslak yaz.
-```
-
-```text
-$seo-geo-optimizer Bu projedeki robots.txt ve canonical sorunlarını düzelt. Mevcut eğitim botu tercihlerine dokunma. Değişiklikleri yerelde test et.
-```
-
-## Öneri oranını ölçme
-
-[Ölçüm aracı](scripts/measure.py) daha önce kaydettiğin yanıtları yerelde işler. ChatGPT'ye istek göndermez. Python 3.9+ yeterlidir. [CSV örneği ve alan tanımları](SKILL.md#önerileri-ölç) becerinin içindedir.
+Python 3.9 veya üzeriyle bu deponun kökünde çalıştır.
 
 ```sh
+python scripts/studio.py init proje
+python scripts/studio.py build proje/project.json dist
+python scripts/audit.py dist --origin https://sonora.example --preview
+```
+
+**`dist/index.html` dosyasını aç.** Grafit, kum veya gece mavisi rengini seç. Modeli sürükle ya da klavyenin yön tuşlarıyla döndür. Kaydırdıkça önce kulak yastıklarını, ardından gövdeden ayrılan bobini ve diyaframı incele. Ses demosu tarayıcıda üretilen kısa bir stereo dizidir. Bir kulaklığın gerçek ses kalitesini ölçmez.
+
+Sonora kurgusal bir tasarım örneğidir. Örnek alan adları `noindex` ile üretilir. Önizleme denetiminde bu uyarılar beklenir. Bu örnekteki model görsel anlatım için sadeleştirilmiştir.
+
+## Kendi projen
+
+Codex için depo klasörünü `~/.codex/skills/seo-geo-optimizer` konumuna yerleştir. Yeni sohbette ihtiyacına göre bir komut ver.
+
+```text
+$seo-geo-optimizer Bu kahve makinesi için özgün bir lansman sitesi yap.
+Kaydırırken öğütücü, su haznesi ve demleme grubunu ayrı göster.
+İki bakım rehberi ile bir karşılaştırma yazısı oluştur. Mobilde test et.
+```
+
+```text
+$seo-geo-optimizer Mevcut sitemi ve sorgu verilerimi incele.
+Hangi yazıları geliştirmeliyiz? İlk kümeyi uygula, iç bağlantıları
+kur ve yaptığın değişiklikleri test et. Canlıya yayınlama.
+```
+
+| Düzenlenecek dosya | İşlev |
+| --- | --- |
+| [project.json](assets/project.json) | Marka, kök adresi, aksiyon, özellikler, iki sahne ve blog verisi |
+| [motion.js](assets/motion.js) | Three.js geometrisi, malzemeler, kamera, ses ve dokunma davranışı |
+| [skin.css](assets/skin.css) | Tipografi, mobil görünüm, sahne yerleşimi ve azaltılmış hareket |
+| [studio.py](scripts/studio.py) | HTML, yazı rotaları, SVG kapaklar, canonical, Open Graph, JSON-LD, robots ve sitemap üretimi |
+| [İçerik rehberi](references/editorial.md) | Sorgu analizi, özgün kanıt, içerik kümeleri ve dönüşüm takibi |
+
+`init` komutu düzenlenebilir proje kopyası oluşturur. Bu kopyada `brand`, `name`, `origin`, `cta`, `specs`, `chapters` ve `posts` alanlarını değiştir. Her yazıda benzersiz bir `slug` ve başka bir yazıyı gösteren `related` kullan. İsteğe bağlı `author` alanına gerçek yazarı ekle. Her derlemede boş çıktı klasörü seç.
+
+- **Özel görsel** için proje klasörüne ürün fotoğrafını koy ve `media` alanına örneğin `urun.webp` yaz. Bu mod Three.js indirmez. Başka bir ürünü üç boyutlu göstermek için o ürüne uygun geometri veya model gerekir.
+- **Kulaklık sahnesi** için `media` değeri `headphones` olmalı. İlk derlemede npm üzerinden [Three.js 0.160.1](https://www.npmjs.com/package/three/v/0.160.1) indirilir, arşiv doğrulanır ve MIT lisansıyla çıktıya kopyalanır. Yerel arşiv için build komutuna `--archive three-0.160.1.tgz` ekle. Üretilen site çevrimdışı da açılır.
+- **Yayın** için gerçek HTTPS kök adresi ve doğrulanmış içerik kullan. Üretici alan adı kökünde sunulan statik sayfaları hedefler. Alt dizin veya özel rotalar için URL üretimini uyarla. Üretim kontrolünde `--preview` kullanma. Mevcut sitenin robots kurallarını koru.
+
+## Denetle ve ölç
+
+```sh
+python scripts/audit.py dist --origin https://site.com --queries sorgular.csv
 python scripts/measure.py observations.csv
 ```
 
-Sonuçlar gün, pazar, arama modu ve soruda marka geçip geçmediğine göre ayrılır. Her grupta yanıt sayısı, farklı soru sayısı ve üç ayrı oran bulunur.
+İlk araç statik HTML'deki bağlantıları, erişim derinliğini, başlıkları, görsel açıklamalarını, yapılandırılmış veri sözdizimini ve site haritasını inceler. Hatalar varsa 1 koduyla çıkar. Sunucu yanıtlarını veya Google'ın dizinini sorgulamaz. İsteğe bağlı sorgu dosyası aynı dönemden `query,page,clicks,impressions,position` sütunlarını bekler. 4–20 ortalama konumdaki sorguları ve birden fazla URL'de görünen sorguları incelemeye sunar.
 
-| Ölçüm | Hangi durumda sayılır? |
-| --- | --- |
-| `mentioned` | Yanıt işletmenin adını veriyor. |
-| `cited` | Yanıt işletmenin kendi sitesini kaynak gösteriyor. |
-| `recommended` | Yanıt işletmeyi ihtiyaca uygun bir seçenek olarak açıkça öneriyor. |
+İkinci araç [kaydedilmiş yanıtları](SKILL.md#önerileri-ölç) gün, pazar, mod ve markalı/markasız sorguya göre gruplar. Markanın anılması, sitesinin kaynak gösterilmesi ve açıkça önerilmesi ayrı sayılır. ChatGPT'ye otomatik istek göndermez. Örneklem sonuçlarını gerçek müşteri talepleriyle birlikte değerlendir.
 
-Örneğin on markasız yanıtta marka dört kez anılıp iki kez önerildiyse gözlenen öneri oranı %20 olur. Bu oran yalnızca o örneklemi temsil eder. Gerçek iş etkisini görmek için siteye gelen ziyaretleri ve nitelikli talepleri ayrıca ölç.
-
-## Kapsam
-
-Beceri, yetki ve veri varsa canlı sayfaları ve profilleri inceler. Erişemediği verileri açıkça belirtir. Sıralama veya öneri garantisi vermez. Profil sahiplenme ve yayınlama işlemleri ayrıca yetki gerektirir.
-
-[OpenAI arama botları](https://developers.openai.com/api/docs/bots) · [ChatGPT işletme profilleri](https://help.openai.com/en/articles/20001635-setting-up-your-business-on-chatgpt) · [Google yerel sıralama](https://support.google.com/business/answer/7091?hl=tr) · [Google AI arama rehberi](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
+[OpenAI tarayıcıları](https://developers.openai.com/api/docs/bots) · [ChatGPT Business Hub](https://help.openai.com/en/articles/20001635-setting-up-your-business-on-chatgpt) · [Google AI arama rehberi](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
