@@ -65,10 +65,27 @@ def build(project, out, archive=None):
         raise ValueError('Use a six digit accent color')
     posts = d['posts']
     slugs = {post['slug'] for post in posts}
-    if len(posts)<2 or len(slugs) != len(posts) or any(not re.fullmatch('[a-z0-9]+(-[a-z0-9]+)*', s) or s=='index' for s in slugs):
+    scene = d.get("media") == "scene"
+    if scene and not all(d.get(k) for k in ("brand","name","category","alt","title","description","lead","specs","explore","chapters","navigation")):
+        raise ValueError("Complete the brief and create a sector-specific scene, theme and poster first")
+    if len(slugs) != len(posts) or any(not re.fullmatch('[a-z0-9]+(-[a-z0-9]+)*', s) or s=='index' for s in slugs):
         raise ValueError('Use unique lowercase ASCII post slugs')
-    if len(d['chapters']) != 2 or any(p['related'] not in slugs or p['related']==p['slug'] for p in posts):
-        raise ValueError('Provide two chapters and valid related post slugs')
+    if not scene and len(d['chapters'])!=2:
+        raise ValueError('Legacy media needs two chapters')
+    if any(p.get('related') and (p['related'] not in slugs or p['related']==p['slug']) for p in posts):
+        raise ValueError('Invalid related post')
+    ids = ['top']+['design' if i==0 else 'control' if i==1 else f'part-{i+1}' for i in range(len(d['chapters']))]
+    labels=d.get('navigation',['Genel bakış','Tasarım','Detaylar'])
+    if len(labels)!=len(ids) or not all(labels):
+        raise ValueError('Provide a navigation label per panel including the hero')
+    journal=e(d.get('journal','Günlük'))
+    if scene:
+        for file in ('theme.css','scene.js','poster.svg'):
+            asset=project.parent/file
+            if not asset.is_file() or not asset.read_text(encoding='utf-8').strip():
+                raise ValueError('Missing sector asset '+file)
+        if 'window.createScene=' not in re.sub(r'\s','',(project.parent/'scene.js').read_text(encoding='utf8')):
+            raise ValueError('Author the sector-specific window.createScene function')
     if out.exists() and any(out.iterdir()):
         raise ValueError('Choose an empty build directory')
     out.mkdir(parents=True, exist_ok=True)
@@ -77,7 +94,17 @@ def build(project, out, archive=None):
     model = d['media'] == 'headphones'
     media = ''
     scripts = ''
-    if model:
+    styles=''
+    if scene:
+        vendor(out,archive)
+        for file in ('theme.css','scene.js','poster.svg'):
+            shutil.copyfile(project.parent/file,out/file)
+        shutil.copyfile(ASSETS/'stage.js',out/'stage.js')
+        source='poster.svg'
+        media='<canvas tabindex="0" aria-label="3B sahneyi sürükle veya yön tuşlarıyla döndür. Home ile sıfırla."></canvas>'
+        scripts='<script defer src="three.min.js"></script><script defer src="scene.js"></script>'
+        styles='<link rel="stylesheet" href="theme.css">'
+    elif model:
         if len(d['finishes']) != 3:
             raise ValueError('Supply three finish labels for the headphone model')
         vendor(out, archive)
@@ -91,14 +118,14 @@ def build(project, out, archive=None):
             raise ValueError('Use a sibling image filename')
         source = 'product' + src.suffix.lower()
         shutil.copyfile(src, out/source)
-    for asset in ['skin.css','motion.js']:
+    for asset in (['skin.css'] if scene else ['skin.css','motion.js']):
         local = project.parent / asset
         shutil.copyfile(local if local.is_file() else ASSETS/asset, out/asset)
 
     def link(target):
         if target in slugs:
             return e(target)+'.html'
-        if target in ('#details','#design','#control','#journal','#top') or re.match(r'^https://[^\s]+$',target):
+        if target in ['#details']+['#'+a for a in ids]+(['#journal'] if posts else []) or re.match(r'^https://[^\s]+$',target):
             return e(target)
         raise ValueError('Invalid link ' + target)
 
@@ -106,6 +133,14 @@ def build(project, out, archive=None):
         canonical = origin+'/' + (path if path!='index.html' else '')
         home = 'index.html' if post else ''
         logo = f'<a href="{home}#top" class="logo"><span class="wave" aria-hidden="true">{"<i></i>"*5}</span>{brand}</a>'
+        if scene:
+            logo=f'<a href="{home}#top" class="logo">{brand}</a>'
+        menu=''.join(f'<a data-step href="{home}#{dest}">{e(label)}</a>' for label,dest in zip(labels,ids))
+        if posts:
+            menu+=f'<a href="{home}#journal">{journal}</a>'
+        action=link(d['cta'][1])
+        if home and action.startswith('#') and action!='#details':
+            action=home+action
         data = {'@context':'https://schema.org','@type':'BlogPosting' if post else 'WebPage','url':canonical,
                 'headline':post['title'] if post else title,'description':desc,'inLanguage':'tr-TR',
                 'publisher':{'@type':'Organization','name':d['brand'],'url':origin+'/'}}
@@ -113,7 +148,7 @@ def build(project, out, archive=None):
             data['author'] = {'@type':'Person','name':post['author']}
         ld = json.dumps(data, ensure_ascii=False).replace('<',r'\u003c')
         meta = '<meta name="robots" content="noindex">' if demo else ''
-        share = '' if model else f'<meta property="og:image" content="{origin}/{source}">'
+        share = '' if model or scene else f'<meta property="og:image" content="{origin}/{source}">'
         details = ''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k,v in d['specs'])
         write(out/path, f'''<!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -121,10 +156,10 @@ def build(project, out, archive=None):
 <link rel="canonical" href="{canonical}"><meta property="og:url" content="{canonical}">
 <meta property="og:type" content="{'article' if post else 'website'}"><meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">{share}
-<link rel="stylesheet" href="skin.css"><script type="application/ld+json">{ld}</script>
+<link rel="stylesheet" href="skin.css">{styles}<script type="application/ld+json">{ld}</script>
 {extra}</head><body id="top" style="--accent:{d['accent']}">
-<header>{logo}<nav aria-label="Ana menü"><a data-step href="{home}#top">Genel bakış</a><a data-step href="{home}#design">Tasarım</a><a data-step href="{home}#control">Detaylar</a><a href="{home}#journal">Günlük</a></nav>
-<a class="pill" href="{link(d['cta'][1])}">{e(d['cta'][0])}<span aria-hidden="true">↗</span></a></header>
+<header>{logo}<nav aria-label="Ana menü">{menu}</nav>
+<a class="pill" href="{action}">{e(d['cta'][0])}<span aria-hidden="true">↗</span></a></header>
 <main>{content}</main><footer>{logo}<a href="#top">Başa dön ↑</a></footer>
 <dialog id="details" aria-labelledby="spec-title"><form method="dialog"><button aria-label="Kapat">×</button></form><p class="eyebrow">{brand}</p><h2 id="spec-title">{name}</h2><dl>{details}</dl></dialog>
 <script>document.querySelectorAll('a[href="#details"]').forEach(a=>a.onclick=ev=>{{ev.preventDefault();document.querySelector('#details').showModal()}})</script></body></html>''')
@@ -133,18 +168,24 @@ def build(project, out, archive=None):
     for i, post in enumerate(posts):
         title, intro, tag = [e(post[k]) for k in ('title','intro','tag')]
         path = post['slug']+'.html'
-        related = next(p for p in posts if p['slug']==post['related'])
-        cards.append(f'<a class="card" href="{path}"><figure>{art(i)}</figure><p class="kicker">{tag}</p><h3>{title} ↗</h3></a>')
+        related = next((p for p in posts if p['slug']==post.get('related')),None)
+        read_more = f'<a class="textlink" href="{link(related["slug"])}">{e(related["title"])} ↗</a>' if related else ''
+        cover=art(i)
+        if scene:
+            cover=re.sub('fill="#[a-fA-F0-9]{6}"','fill="var(--paper)"',cover)
+            cover=re.sub('stroke="#[a-fA-F0-9]{6}"','stroke="var(--accent)"',cover)
+        cards.append(f'<a class="card" href="{path}"><figure>{cover}</figure><p class="kicker">{tag}</p><h3>{title} ↗</h3></a>')
         body = ''.join(f'<h2>{e(sub)}</h2><p>{e(text)}</p>' for sub,text in post['sections'])
         byline = ' · '+e(post['author']) if post.get('author') else ''
         page(path, post['title']+' | '+d['brand'], post['intro'], f'''<article class="article">
-<p class="kicker"><a href="index.html#journal">Günlük</a> / {tag}{byline}</p>
-<h1>{title}</h1><p class="intro">{intro}</p>{art(i)}{body}
-<aside><a class="textlink" href="{link(post['related'])}">{e(related['title'])} ↗</a>
-<a class="pill" href="index.html#design">{name} tasarımını incele →</a></aside></article>''',post=post)
+<p class="kicker"><a href="index.html#journal">{journal}</a> / {tag}{byline}</p>
+<h1>{title}</h1><p class="intro">{intro}</p>{cover}{body}
+<aside>{read_more}
+<a class="pill" href="index.html#design">{e(d.get('explore','Tasarımı incele'))} →</a></aside></article>''',post=post)
+    reverse=bool(d.get('reverse',False))
     chapters = ''
     for i,(label,heading,para,action,dest) in enumerate(d['chapters']):
-        chapters += f'''<section class="panel chapter {'right' if i==0 else ''}" id="{'design' if i==0 else 'control'}">
+        chapters += f'''<section class="panel chapter {'right' if (i%2==0)!=reverse else ''}" id="{ids[i+1]}">
 <div class="copy"><p class="eyebrow">{e(label)}</p><h2>{e(heading)}</h2><p class="lead">{e(para)}</p>
 <a class="textlink" href="{link(dest)}">{e(action)} <b>↗</b></a></div></section>'''
     colors = audio = hint = ''
@@ -152,15 +193,18 @@ def build(project, out, archive=None):
         swatches = ''.join(f'<button data-finish title="{e(label)}" aria-label="{e(label)}"></button>' for label in d['finishes'])
         colors = f'<div class="choices" role="group" aria-label="Renk">{swatches}<span id="finish" aria-live="polite"></span></div>'
         audio = '<button class="listen" aria-pressed="false"><span class="play">▶</span><span>Ses demosu</span></button>'
+    if model or scene:
         hint = '<span class="hint"><svg viewBox="0 0 32 18" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 14C-5 12 0 3 16 3S37 12 20 14m4-4-4 4 5 3"/></svg>Sürükleyerek döndür</span>'
+    journal_html = f'<section id="journal"><p class="kicker">{brand}</p><h2>{journal}</h2><div class="cards">{"".join(cards)}</div></section>' if posts else ''
+    motion = 'stage.js' if scene else 'motion.js'
     page('index.html',d['title'],d['description'],f'''<div class="stage">
 <div class="frame"><div class="visual"><img src="{source}" alt="{e(d['alt'])}" fetchpriority="high">{media}</div></div>
-<section class="panel hero"><div class="copy"><p class="eyebrow">{e(d['category'])}</p>
+<section class="panel hero {'right' if reverse else ''}"><div class="copy"><p class="eyebrow">{e(d['category'])}</p>
 <h1 class="{'long' if len(d['name'])>9 else ''}">{name}</h1><p class="lead">{e(d['lead'])}</p>
-<div class="actions"><a class="pill" href="#design">Yakından incele <span>↓</span></a>{audio}</div>{colors}</div>
-<div class="line"><a class="down" href="#design"><b>↓</b> Kaydır</a>{hint}<span class="steps">01 <i></i> 03</span></div></section>
-{chapters}</div><section id="journal"><p class="kicker">{brand}</p><h2>Günlük</h2><div class="cards">{"".join(cards)}</div></section>''',
-        scripts+'<script defer src="motion.js"></script>')
+<div class="actions"><a class="pill" href="#design">{e(d.get('explore','Yakından incele'))} <span>↓</span></a>{audio}</div>{colors}</div>
+<div class="line"><a class="down" href="#design"><b>↓</b> Kaydır</a>{hint}<span class="steps">01 <i></i> {len(ids):02d}</span></div></section>
+{chapters}</div>{journal_html}''',
+        scripts+f'<script defer src="{motion}"></script>')
     urls=[origin+'/']+[origin+'/'+slug+'.html' for slug in sorted(slugs)]
     write(out/'sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
           ''.join(f'<url><loc>{url}</loc></url>\n' for url in urls)+'</urlset>\n')
@@ -171,13 +215,17 @@ def build(project, out, archive=None):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     commands=parser.add_subparsers(dest='cmd',required=True)
-    commands.add_parser('init').add_argument('folder',type=Path)
+    start=commands.add_parser('init')
+    start.add_argument('folder',type=Path)
+    start.add_argument('--sector',default='',help='Any brief, or architecture, fragrance, cloud, wind, audio')
+    start.add_argument('--brand')
     b=commands.add_parser('build')
     b.add_argument('project',type=Path)
     b.add_argument('output',type=Path)
     b.add_argument('--archive',help='Local three-0.160.1.tgz for an offline build')
     args=parser.parse_args()
     if args.cmd=='init':
-        shutil.copytree(ASSETS,args.folder)
+        from briefs import init
+        init(args.folder,args.sector,args.brand)
     else:
         build(args.project,args.output,args.archive)
