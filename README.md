@@ -1,50 +1,66 @@
 # SEO & GEO Optimizer · Studio
 
-Türkçe bir Codex becerisi. Kaydırdıkça parçalarına ayrılan bir ürün modeli, bağlantılı blog yazıları, teknik SEO denetimi ve ChatGPT görünürlük ölçümünü aynı projede bir araya getirir.
+Codex için sektöre özel 3B web tasarımı, animasyon, içerik ve arama görünürlüğü becerisi. İşletmeni tarif et. Codex hangi nesneyi veya süreci göstereceğini belirler, geometriyi ve hareketleri kodlar, sayfaları oluşturur ve tarayıcıda sınar.
 
-## İlk deneme
+## Kendi sektöründe kullan
 
-Python 3.9 veya üzeriyle bu deponun kökünde çalıştır.
+Depoyu `~/.codex/skills/seo-geo-optimizer` konumuna yerleştir. Yeni bir Codex sohbetinde kendi işletmeni ve hedefini yaz.
+
+```text
+$seo-geo-optimizer Özel tasarım masa lambaları üretiyoruz.
+Yeni modelimiz için üç boyutlu bir site oluştur. Kaydırınca iki
+mafsal hareket etsin, başlık eğilsin ve gün batımında ışık yansın.
+Mekanizmayı göster, telefonda test et, projeyi çalışır halde teslim et.
+```
+
+```text
+$seo-geo-optimizer Bir lojistik şirketiyiz. Depodan kapıya teslimatı
+anlatan özgün bir 3B sahne oluştur. Rota üzerindeki aktarma noktaları
+sırayla açılsın. Teklif akışı ve iki bağlantılı rehber ekle.
+```
+
+Her sektör için ayrı tasarım oluşturabilirsin. Hazır örneği olmayan bir işte Codex yeni bir Three.js sahnesi, kaydırma davranışı, görsel tema ve statik alternatif yazar. Kullanıcıya ait teknik çizim yoksa model kavramsal olur.
+
+## Hazır sahneler
+
+| Seçenek | Görsel ve hareket | Tasarım |
+| --- | --- | --- |
+| `architecture` | Katları ve çatısı ayrılan avlulu ev | Teknik çizim ızgarası ve asimetrik yerleşim |
+| `fragrance` | Yivli şişe, açılan kapak ve yakın çekim | Sıcak tonlar ve serif başlıklar |
+| `cloud` | Veri düğümleri ve ayrılan sunucu katmanları | Gece mavisi zemin ve ışıklı çizgiler |
+| `wind` | Kıyı maketi, hareketli rotorlar ve yukarıdan görünüm | Açık gökyüzü ve saha notları |
+| `audio` | Renk seçenekleri, açılan kulaklık ve ses demosu | Önceki Sonora örneğiyle uyumlu |
+
+Python 3.9+ ile depo kökünde deneyebilirsin.
 
 ```sh
-python scripts/studio.py init proje
-python scripts/studio.py build proje/project.json dist
-python scripts/audit.py dist --origin https://sonora.example --preview
+python scripts/studio.py init ornek --sector architecture
+python scripts/studio.py build ornek/project.json dist
+python scripts/audit.py dist --origin https://architecture.example --preview
 ```
 
-**`dist/index.html` dosyasını aç.** Grafit, kum veya gece mavisi rengini seç. Modeli sürükle ya da klavyenin yön tuşlarıyla döndür. Kaydırdıkça önce kulak yastıklarını, ardından gövdeden ayrılan bobini ve diyaframı incele. Ses demosu tarayıcıda üretilen kısa bir stereo dizidir. Bir kulaklığın gerçek ses kalitesini ölçmez.
+`dist/index.html` dosyasını aç. Sayfayı kaydır, modeli sürükle veya yön tuşlarını kullan. Home tuşu elle verdiğin açıyı sıfırlar. Örnek alan adları noindex ile derlenir. Her yeni derlemede boş bir hedef kullan.
 
-Sonora kurgusal bir tasarım örneğidir. Örnek alan adları `noindex` ile üretilir. Önizleme denetiminde bu uyarılar beklenir. Bu örnekteki model görsel anlatım için sadeleştirilmiştir.
+## Yeni bir sahne geliştirme
 
-## Kendi projen
-
-Codex için depo klasörünü `~/.codex/skills/seo-geo-optimizer` konumuna yerleştir. Yeni sohbette ihtiyacına göre bir komut ver.
-
-```text
-$seo-geo-optimizer Bu kahve makinesi için özgün bir lansman sitesi yap.
-Kaydırırken öğütücü, su haznesi ve demleme grubunu ayrı göster.
-İki bakım rehberi ile bir karşılaştırma yazısı oluştur. Mobilde test et.
+```sh
+python scripts/studio.py init yeni --sector "mobilya" --brand "Atölye"
 ```
 
-```text
-$seo-geo-optimizer Mevcut sitemi ve sorgu verilerimi incele.
-Hangi yazıları geliştirmeliyiz? İlk kümeyi uygula, iç bağlantıları
-kur ve yaptığın değişiklikleri test et. Canlıya yayınlama.
-```
+Bu komut proje iskeletini açar. Özel sektörlerde yaratıcı üretimi [Codex becerisi](SKILL.md) yapar. Komut satırı aracı tek başına serbest metinden 3B nesne üretmez. Derleyici, eksik bir projeyi başka bir sektörün içeriğiyle doldurmaz.
 
-| Düzenlenecek dosya | İşlev |
+| Proje dosyası | İşlev |
 | --- | --- |
-| [project.json](assets/project.json) | Marka, kök adresi, aksiyon, özellikler, iki sahne ve blog verisi |
-| [motion.js](assets/motion.js) | Three.js geometrisi, malzemeler, kamera, ses ve dokunma davranışı |
-| [skin.css](assets/skin.css) | Tipografi, mobil görünüm, sahne yerleşimi ve azaltılmış hareket |
-| [studio.py](scripts/studio.py) | HTML, yazı rotaları, SVG kapaklar, canonical, Open Graph, JSON-LD, robots ve sitemap üretimi |
-| [İçerik rehberi](references/editorial.md) | Sorgu analizi, özgün kanıt, içerik kümeleri ve dönüşüm takibi |
+| `project.json` | Marka, metinler, sahne sayısı, menü, isteğe bağlı yazılar, dönüşüm hedefi ve SEO verisi |
+| `scene.js` | Projeye özel geometri ve kaydırma hareketleri. [Çalışan örnekler](assets/models.js) |
+| `theme.css` | Tipografi, kompozisyon, duyarlı yerleşim ve renkler. [Tema örnekleri](assets/themes.css) |
+| `poster.svg` | WebGL kapalıysa görüntülenecek statik çizim |
 
-`init` komutu düzenlenebilir proje kopyası oluşturur. Bu kopyada `brand`, `name`, `origin`, `cta`, `specs`, `chapters` ve `posts` alanlarını değiştir. Her yazıda benzersiz bir `slug` ve başka bir yazıyı gösteren `related` kullan. İsteğe bağlı `author` alanına gerçek yazarı ekle. Her derlemede boş çıktı klasörü seç.
+[Sahne motoru](assets/stage.js) kamerayı, dokunma ve klavye kontrollerini, azaltılmış hareketi ve yeniden çizimi yönetir. [Derleyici](scripts/studio.py) HTML, canonical, Open Graph, JSON-LD, robots ve sitemap üretir. [İçerik rehberi](references/editorial.md) müşteri sorularını blog yazıları ve ilgili sayfalarla eşleştirir.
 
-- **Özel görsel** için proje klasörüne ürün fotoğrafını koy ve `media` alanına örneğin `urun.webp` yaz. Bu mod Three.js indirmez. Başka bir ürünü üç boyutlu göstermek için o ürüne uygun geometri veya model gerekir.
-- **Kulaklık sahnesi** için `media` değeri `headphones` olmalı. İlk derlemede npm üzerinden [Three.js 0.160.1](https://www.npmjs.com/package/three/v/0.160.1) indirilir, arşiv doğrulanır ve MIT lisansıyla çıktıya kopyalanır. Yerel arşiv için build komutuna `--archive three-0.160.1.tgz` ekle. Üretilen site çevrimdışı da açılır.
-- **Yayın** için gerçek HTTPS kök adresi ve doğrulanmış içerik kullan. Üretici alan adı kökünde sunulan statik sayfaları hedefler. Alt dizin veya özel rotalar için URL üretimini uyarla. Üretim kontrolünde `--preview` kullanma. Mevcut sitenin robots kurallarını koru.
+Derlemede [Three.js 0.160.1](https://www.npmjs.com/package/three/v/0.160.1) indirilir, arşiv doğrulanır ve MIT lisansıyla çıktıya kopyalanır. Yerel arşivin varsa build komutuna `--archive three-0.160.1.tgz` ekle. Oluşturulan siteler çevrimdışı da açılır.
+
+Canlıya geçmeden önce kurgusal örnekleri ve bağlantıları değiştir, HTTPS kök adresini `origin` alanına yaz ve tekrar derle. Statik üretici alan adı kökünü hedefler. Alt dizinleri ve sunucu kurallarını ayrıca kontrol et.
 
 ## Denetle ve ölç
 
