@@ -1,6 +1,6 @@
 ---
 name: seo-geo-optimizer
-description: Build and optimize premium responsive websites with art direction, 3D CGI product storytelling, scroll animation, blogs, technical and local SEO, ChatGPT Search visibility (GEO), and conversion measurement. Use for site oluşturma, kaydırmalı web tasarımı, içerik kümeleri, blog üretimi, SEO denetimi and AI brand citations.
+description: Create custom 3D models, animations and responsive websites for any industry from a business brief. Author original Three.js geometry, motion and visual direction for each brand, including service businesses, and optimize blogs, technical SEO, local search and GEO. Sektöre özel site, CGI, üç boyutlu model, animasyon, web tasarımı ve arama görünürlüğü.
 ---
 
 # SEO & GEO Optimizer
@@ -19,19 +19,38 @@ Kullanıcının dilinde yanıt ver. İstenen kapsamı koru. Tek bir tarama sorus
 2. İlk ekranda ürün veya hizmet, değer önerisi ve çalışır CTA birlikte anlaşılmalı. Ürünü yakından inceleme, karşılaştırma ve karar verme eylemlerini gerçek içerik bağlasın. Mobilde en önemli eylemi başparmak erişiminde tut. Devam eden her sahne yeni bir bilgi göstermeli.
 3. CGI hedefinde gerçek geometri veya uygun lisanslı model, yumuşak ana ışık, kenar yansıması, metal ve kumaş için ayrı yüzeyler, tutarlı ölçek ve gölge kur. Kaydırmayı gerekçeli kamera konumlarına bağla. Örnek akışta silüet → malzeme detayı → bileşenlerin ayrılması görülür. Bir fotoğrafı döndürmeyi 3B modelleme olarak tanıtma. Hizmet veya yazılım sitesinde gerçek arayüz ve iş akışını sahnele.
 4. Kaydırmayı kilitleme. Ürün kontrolü sayfanın düşey kaydırmasını engellemesin. Klavye, görünür odak, dokunma, azaltılmış hareket ve WebGL devre dışıyken statik sunumu destekle. Ana metni ve bağlantıları ilk HTML'de tut. Ekran dışı sahneleri durdur. Gereksiz sürekli çizimden kaçın. Ağır medyayı aşamalı yükle ve alanını baştan ayır.
-5. Her yeni marka için örnek metni, tasarım dilini, görsel, CTA, makale, etiket, renk ve iddiaları değiştir. Kurgusal Sonora detaylarını gerçek projeye taşıma. İçerik veya proje türü farklıysa özgün bileşenler kodla. Bir ürün modelinin her sektörü karşılamasını bekleme.
+5. Yeni projede var olan ürünü yeniden adlandırmakla yetinme. Geometri, hareket, sayfa yerleşimi, mikro etkileşim, metin ve kanıtları işletmeye göre üret. Sektör örnekleri yalnızca birer çalışma örneğidir.
 
-### Çalıştırılabilir başlangıç projesi
+### Her sektör için özel sahne üret
 
-Statik ürün sitesi uygunsa beceri kökünden aşağıdaki araçları kullan. Proje ve çıktı yollarını kullanıcının çalışma alanında seç.
+Sektörü kullanıcı tarifinden veya mevcut işten çıkar. İşletmenin kime ne sunduğunu, müşterinin karar verirken görmek istediği ayrıntıyı ve en iyi anlatım nesnesini belirle. Kullanıcıdan bir hazır tema seçmesini bekleme. Yeni bir sektörün hazır örneği olmaması engel değildir. Modeli, hareketi, tasarımı ve içeriği bu görevde sen üret.
+
+- Ürün için malzeme, birleşim noktaları ve gerçek kullanım hareketini modelle. Örneğin çalışma lambasında taban → iki mafsal → reflektör zinciri kur. Dönüşü eklemlerden ver. Son bölümde ışık ve gölgeyi birlikte değiştir.
+- Mekân veya hizmet için işletmeye özgü bir ortamı, rota ya da süreci canlandır. Bir lojistik ağında teslimat düğümlerini ve rotayı, otelde oda ile teras geçişini, eğitimde öğrencinin oluşturduğu çalışmayı gösterebilirsin. Soyut bir yazılımda kullanıcının girdiden çıktıya yaptığı işleri görünür yap. Hazır sunucu modelini her yazılım için seçme.
+- Hangi hareketin hangi soruyu yanıtladığını belirle. Konu gerektirmiyorsa patlatılmış görünüm, dönen ürün veya ses kontrolü kullanma. Referans veri eksikse orijinal bir kavramsal tasarım üret ve hangi kısımların temsilî olduğunu açıkla. Gerçek marka iddiası, ölçü, sertifika veya kullanıcı sonucu uydurma.
+
+### Çalışan uygulama
+
+Mevcut bir proje varsa kendi bileşen ve geliştirme düzeninde uygula. Yeni statik proje için beceri kökünden aşağıdaki komutları kullan. Çıktıları kullanıcının çalışma alanında tut.
 
 ```sh
-python scripts/studio.py init proje
-python scripts/studio.py build proje/project.json dist
-python scripts/audit.py dist --origin https://sonora.example --preview
+python scripts/studio.py init proje --sector "kullanıcının sektörü" --brand "marka"
 ```
 
-[Proje dosyası](assets/project.json) içerik sözleşmesidir. İki anlatım sahnesi, en az iki bağlantılı yazı, ayrı sayfa adresleri ve ayrıntı penceresi üretir. Gerçek görsel için proje klasöründeki PNG, WebP, AVIF veya JPG dosya adını `media` alanına yaz. 3B kulaklık için `headphones` seçeneği Three.js paketini indirip doğrular. Çevrimdışı derlemede `--archive three-0.160.1.tgz` kullan. [Hareket kodunu](assets/motion.js) ve [stilleri](assets/skin.css) proje kopyasında düzenle. Yeni sayfa tiplerini kaynak şablonda veya mevcut uygulamanın kendi rotalarında oluştur. Dolu çıktı dizinini silmeden yeni bir hedef seç.
+Komut bir çalışma alanı açar. **Burada durma.** [Başlangıç örnekleri](scripts/briefs.py) içinde tam karşılık yoksa ya da özgün çalışma gerekiyorsa aşağıdaki dosyaları sıfırdan tamamla. Kullanıcıdan kodu veya 3B dosyayı hazırlamasını isteme. Hazır örneklerle tam eşleşen bir adı özel çalışmak için `--sector` parametresini atlayıp kategori bilgisini proje verisine yazabilirsin.
+
+1. **project.json** içinde brand, name, category, title, description, lead, alt, accent, origin, explore ve journal alanlarını doldur. `media` değeri `scene` olsun. CTA için `cta: ["Metin", "#details"]` veya gerçek HTTPS adresi kullan. `specs` değerini etiket ve bilgi çiftleriyle doldur. `chapters` dizisinde her sahne bir [etiket, başlık, açıklama, eylem, hedef] dizisidir. En az bir sahne ekle. Hedefler #design, #control, #part-3 ve devamı, #details, mevcut yazı slug'ı veya gerçek URL olabilir. `navigation` açılış ve her sahne için bir kısa ad içerir. `reverse` açılışın yönünü değiştirir. Yazılar için [içerik rehberine](references/editorial.md) göre her post için slug, tag, title, intro, sections ve varsa related ile author ver. sections başlık ve paragraf çiftleridir. Blog gerekmiyorsa posts boş olabilir.
+2. **scene.js** içinde `window.createScene = ({T, model, group, mesh, box, cyl, ball, mat, texture, key, rim, fill, scene, renderer, brand}) => { ... }` fonksiyonunu yaz. [Çalışan modellerdeki](assets/models.js) teknikleri kullan, forma ve harekete kendin karar ver. T, Three.js'dir. Geometri model grubunun altında olmalı. group(parent,x,y,z), box(parent,material,width,height,depth,x,y,z), cyl(parent,material,topRadius,bottomRadius,height,x,y,z), ball(parent,material,radius,x,y,z), mesh(parent,material,geometry,x,y,z) ve mat(color,metalness,roughness,options) yardımcılarını kullanabilirsin. Modeli orijin çevresine yerleştir. Özel biçimler için profil döndürme, eğri, ekstrüzyon veya yüzey geometrisi kullan. Basit kutuları nihai ürün gibi bırakma.
+3. **Hareket** için createScene bir kare fonksiyonu döndürür. `return ({progress,step,phase,compact,still}) => { /* nesne pozlarını güncelle */ return 3 }` biçimini kullan. Dönen pozitif sayı ortografik kameranın yarı genişliğidir. progress 0–1, step açılıştan son bölüme kesirli sıra, phase(başlangıç,bitiş) yumuşak 0–1 geçişidir. Durumu her karede mutlak değerlerle hesapla. Aynı noktaya geri kaydırmak aynı görüntüyü vermeli. [Sahne motoru](assets/stage.js) sürüklemeyi, klavyeyi, görünürlük kontrolünü ve düşük hareket tercihini yönetir. Sahneyi kare başına baştan kurma.
+4. **theme.css** içinde [stil örneklerini](assets/themes.css) gerektiğinde inceleyip markaya uygun yerleşim, başlık ölçeği, zemin, kontrast, gezinme, yazı kartları ve mobil kadrajı ayrı tasarla. Gerekirse yerel şablonu değiştir. **poster.svg** içinde aynı nesnenin statik bir görünümünü üret. Kulaklık, ses denemesi veya başka bir sektörün içerikleri yeni projeye sızmamalı.
+5. Tasarımı derle ve denetle. Çalışan siteyi aç. Portföy, rezervasyon, mağaza ya da özel uygulama gerekiyorsa yapıyı iş akışına göre genişlet. Gerekli entegrasyon yoksa örnek işlemleri gerçek sonuç gibi gösterme.
+
+```sh
+python scripts/studio.py build proje/project.json dist
+python scripts/audit.py dist --origin https://project.example --preview
+```
+
+Komuttaki alan adını projedeki origin ile eşleştir. Çevrimdışı derleme için `--archive three-0.160.1.tgz` kullan. Dolu hedefi silmeden yeni bir çıktı klasörü seç. Hazır senaryolar architecture, fragrance, cloud, wind ve geriye uyumlu audio seçeneğidir. Gerçek görsel istenirse standart iki bölümlü eski şablonda media alanına komşu PNG, JPG, WebP veya AVIF dosya adını ver. Bu ayrı bir statik görsel modudur.
 
 Örnek alan adında noindex bilinçli olarak açıktır. Canlı kök adresini `origin` alanına koyduktan sonra yeniden derle. Gerçek alan adına geçmeden örnek metinleri ve verileri doğrula. Mevcut sunucuda robots kurallarını, izinleri ve önceki URL'leri koru. Uygulama alt dizine kurulacaksa üreticinin kök URL varsayımını uyarla.
 
