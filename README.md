@@ -1,4 +1,4 @@
-# SEO & GEO Optimizer · Studio
+# SEO & GEO Optimizer · Studio v2
 
 Codex için sektöre özel 3B web tasarımı, animasyon, içerik ve arama görünürlüğü becerisi. İşletmeni tarif et. Codex hangi nesneyi veya süreci göstereceğini belirler, geometriyi ve hareketleri kodlar, sayfaları oluşturur ve tarayıcıda sınar.
 
@@ -21,6 +21,33 @@ sırayla açılsın. Teklif akışı ve iki bağlantılı rehber ekle.
 
 Her sektör için ayrı tasarım oluşturabilirsin. Hazır örneği olmayan bir işte Codex yeni bir Three.js sahnesi, kaydırma davranışı, görsel tema ve statik alternatif yazar. Kullanıcıya ait teknik çizim yoksa model kavramsal olur.
 
+## V2 ile görünürlüğü ve dönüşümü ölç
+
+```text
+$seo-geo-optimizer Search Console sorgularımı ve AI yanıtlarındaki
+rakip kaynaklarını karşılaştır. Önce hangi sayfayı güncellemeliyim?
+```
+
+```text
+$seo-geo-optimizer Şubelerimin Haritalar performansını aynı ölçüm
+noktalarında karşılaştır. Profil eksiklerini ve teklif akışını incele.
+```
+
+Python 3.9+ yeterli. Sisteminde python3 yerine python veya py -3 kullanılıyorsa komutları buna göre değiştir. Mevcut projeler, başlık-paragraf çiftleri, audit.py ve measure.py komutları korunur. Yeni araçları ayrı ayrı kullanabilirsin. Aşağıdaki örnek girdiler kurgusaldır.
+
+```sh
+python3 scripts/citations.py examples/answers.csv --sources examples/sources.csv --insights examples/insights.csv
+python3 scripts/opportunities.py examples/queries.csv --brand Atölye
+python3 scripts/maps.py examples/grid.csv --profiles examples/profiles.csv
+python3 scripts/fanout.py "Granit tezgâh" --alternative "kuvars" --need "küçük mutfak"
+python3 scripts/authority.py examples/authority.csv --market TR --sector taş
+python3 scripts/experiments.py examples/experiments.csv
+```
+
+[Kaynak raporu](references/citations.md), [sorgu ve içerik araçları](references/query-fanout.md), [Haritalar](references/local-maps.md), [yayın adayları](references/authority-building.md) ve [deneyler](references/conversion-optimization.md) yerel girdilerle JSON üretir. Platform hesaplarına bağlanmaz, otomatik yayın veya başvuru yapmaz. [Canlı denetim](references/technical-aeo.md) için `python3 scripts/live_audit.py https://site.example/ --expect "Hizmetler"` komutundaki adresi ve ifadeyi değiştir. Simülasyon gerçek bot trafiğini doğrulamaz.
+
+Testler için `python3 -m unittest discover -s tests -v` çalıştır. İsteğe bağlı olarak `THREE_ARCHIVE` değişkenini Three.js 0.160.1 arşivine ayarlarsan beş sahnenin gerçek arşivle derlenmesi de sınanır.
+
 ## Hazır sahneler
 
 | Seçenek | Görsel ve hareket | Tasarım |
@@ -34,9 +61,9 @@ Her sektör için ayrı tasarım oluşturabilirsin. Hazır örneği olmayan bir 
 Python 3.9+ ile depo kökünde deneyebilirsin.
 
 ```sh
-python scripts/studio.py init ornek --sector architecture
-python scripts/studio.py build ornek/project.json dist
-python scripts/audit.py dist --origin https://architecture.example --preview
+python3 scripts/studio.py init ornek --sector architecture
+python3 scripts/studio.py build ornek/project.json dist
+python3 scripts/audit.py dist --origin https://architecture.example --preview
 ```
 
 `dist/index.html` dosyasını aç. Sayfayı kaydır, modeli sürükle veya yön tuşlarını kullan. Home tuşu elle verdiğin açıyı sıfırlar. Örnek alan adları noindex ile derlenir. Her yeni derlemede boş bir hedef kullan.
@@ -44,7 +71,7 @@ python scripts/audit.py dist --origin https://architecture.example --preview
 ## Yeni bir sahne geliştirme
 
 ```sh
-python scripts/studio.py init yeni --sector "mobilya" --brand "Atölye"
+python3 scripts/studio.py init yeni --sector "mobilya" --brand "Atölye"
 ```
 
 Bu komut proje iskeletini açar. Özel sektörlerde yaratıcı üretimi [Codex becerisi](SKILL.md) yapar. Komut satırı aracı tek başına serbest metinden 3B nesne üretmez. Derleyici, eksik bir projeyi başka bir sektörün içeriğiyle doldurmaz.
@@ -65,8 +92,8 @@ Canlıya geçmeden önce kurgusal örnekleri ve bağlantıları değiştir, HTTP
 ## Denetle ve ölç
 
 ```sh
-python scripts/audit.py dist --origin https://site.com --queries sorgular.csv
-python scripts/measure.py observations.csv
+python3 scripts/audit.py dist --origin https://site.com --queries sorgular.csv
+python3 scripts/measure.py observations.csv
 ```
 
 İlk araç statik HTML'deki bağlantıları, erişim derinliğini, başlıkları, görsel açıklamalarını, yapılandırılmış veri sözdizimini ve site haritasını inceler. Hatalar varsa 1 koduyla çıkar. Sunucu yanıtlarını veya Google'ın dizinini sorgulamaz. İsteğe bağlı sorgu dosyası aynı dönemden `query,page,clicks,impressions,position` sütunlarını bekler. 4–20 ortalama konumdaki sorguları ve birden fazla URL'de görünen sorguları incelemeye sunar.

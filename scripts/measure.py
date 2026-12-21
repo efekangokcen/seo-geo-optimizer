@@ -9,11 +9,10 @@ FIELDS = "date market mode prompt run branded mentioned cited recommended source
 FLAGS = ("mentioned", "cited", "recommended")
 
 
-def summarize(stream):
+def observations(stream):
     reader = csv.DictReader(stream, strict=True)
     if sorted(reader.fieldnames or []) != sorted(FIELDS):
         raise ValueError("Expected CSV columns: " + ",".join(FIELDS))
-    groups = defaultdict(list)
     seen = set()
     for row in reader:
         line = reader.line_num
@@ -38,7 +37,14 @@ def summarize(stream):
         if observation in seen:
             raise ValueError(f"Line {line}: duplicate observation, check run number")
         seen.add(observation)
-        groups[(*key, int(row["branded"]))].append(row)
+        yield row
+
+
+def summarize(stream):
+    groups = defaultdict(list)
+    for row in observations(stream):
+        key = (row["date"], row["market"], row["mode"], int(row["branded"]))
+        groups[key].append(row)
 
     if not groups:
         raise ValueError("No completed observations")

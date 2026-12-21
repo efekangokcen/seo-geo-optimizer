@@ -1,0 +1,4 @@
+url,market,sector,audience,risk,evidence,referrals,qualified,competitor_citations
+https://oda.example/uyeler,TR,taş,yes,clear,Yerel üye listesi,12,2,3
+https://dizin.example/,TR,taş,unknown,unknown,,,,1
+https://paket.example/,TR,taş,yes,spam,Toplu ücretli link paketi,,,5

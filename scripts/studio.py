@@ -64,6 +64,14 @@ def build(project, out, archive=None):
     if not re.fullmatch('#[0-9a-fA-F]{6}', d['accent']):
         raise ValueError('Use a six digit accent color')
     posts = d['posts']
+    rich = any(isinstance(block, dict) for post in posts for block in post['sections'])
+    if rich:
+        if __package__:
+            from . import sections
+        else:
+            import sections
+        # Validate rich content before creating the output directory.
+        bodies = {post['slug']: ''.join(sections.render(b) for b in post['sections']) for post in posts}
     slugs = {post['slug'] for post in posts}
     scene = d.get("media") == "scene"
     if scene and not all(d.get(k) for k in ("brand","name","category","alt","title","description","lead","specs","explore","chapters","navigation")):
@@ -122,6 +130,10 @@ def build(project, out, archive=None):
         local = project.parent / asset
         shutil.copyfile(local if local.is_file() else ASSETS/asset, out/asset)
 
+    if rich:
+        with (out/'skin.css').open('a', encoding='utf-8') as css:
+            css.write(sections.CSS)
+
     def link(target):
         if target in slugs:
             return e(target)+'.html'
@@ -175,7 +187,10 @@ def build(project, out, archive=None):
             cover=re.sub('fill="#[a-fA-F0-9]{6}"','fill="var(--paper)"',cover)
             cover=re.sub('stroke="#[a-fA-F0-9]{6}"','stroke="var(--accent)"',cover)
         cards.append(f'<a class="card" href="{path}"><figure>{cover}</figure><p class="kicker">{tag}</p><h3>{title} ↗</h3></a>')
-        body = ''.join(f'<h2>{e(sub)}</h2><p>{e(text)}</p>' for sub,text in post['sections'])
+        if rich:
+            body = bodies[post['slug']]
+        else:
+            body = ''.join(f'<h2>{e(sub)}</h2><p>{e(text)}</p>' for sub,text in post['sections'])
         byline = ' · '+e(post['author']) if post.get('author') else ''
         page(path, post['title']+' | '+d['brand'], post['intro'], f'''<article class="article">
 <p class="kicker"><a href="index.html#journal">{journal}</a> / {tag}{byline}</p>

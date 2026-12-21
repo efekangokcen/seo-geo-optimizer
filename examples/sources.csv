@@ -1,0 +1,4 @@
+date,market,mode,prompt,run,url,kind,claim,checked,gap,target
+2026-01-01,Denizli,ChatGPT Search TR,Tezgâh montajını kim yapıyor?,1,https://rakip.example/montaj,competitor,Montaj kapsamı,2026-01-01,Kesim bilgisi eksik,https://atolye.example/tezgah
+2026-01-08,Denizli,ChatGPT Search TR,Tezgâh montajını kim yapıyor?,1,https://atolye.example/tezgah,own,Kesim kapsamı,2026-01-08,,
+2026-01-08,Denizli,ChatGPT Search TR,Tezgâh montajını kim yapıyor?,1,https://rehber.example/uye,independent,Üyelik,2026-01-08,,

@@ -1,0 +1,3 @@
+experiment,start,end,segment,metric,variable,variant,label,visitors,converted
+teklif,2026-01-01,2026-01-14,mobil,qualified,cta,control,Teklif al,200,8
+teklif,2026-01-01,2026-01-14,mobil,qualified,cta,B,Ölçülerimle teklif iste,200,12

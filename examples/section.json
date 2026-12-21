@@ -1,0 +1,12 @@
+{
+  "heading": "Hangi işler teklife dahil?",
+  "answer": "Örnek teklifte ölçüm dahil. Montaj için adres bilgisi gerekiyor.",
+  "table": {
+    "caption": "Örnek teklif kapsamı",
+    "columns": ["Hizmet", "Kapsam", "Gerekli bilgi"],
+    "rows": [["Ölçüm", "Dahil", "Randevu"], ["Montaj", "Ayrı hesaplanır", "Adres"]]
+  },
+  "limit": "Bu örnek başka projelerin tekliflerine uygulanamaz.",
+  "sources": [{"label": "Örnek teklif belgesi", "url": "https://atolye.example/teklif"}],
+  "checked": "2026-01-08"
+}

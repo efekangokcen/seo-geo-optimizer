@@ -1,0 +1,7 @@
+date,branch,query,point,depth,status,rank
+2026-01-01,Merkez,tezgâh,A,20,found,5
+2026-01-01,Merkez,tezgâh,B,20,found,2
+2026-01-01,Merkez,tezgâh,C,20,error,
+2026-01-08,Merkez,tezgâh,A,20,found,2
+2026-01-08,Merkez,tezgâh,B,20,found,1
+2026-01-08,Merkez,tezgâh,C,20,absent,

@@ -1,0 +1,6 @@
+query,page,clicks,impressions,position,country,device,period
+Montaj dahil mi?,https://atolye.example/tezgah,4,1100,9,TR,mobile,2026-01
+Atölye iletişim,https://atolye.example/iletisim,75,2000,9,TR,mobile,2026-01
+Evye kesimi ne kadar,https://atolye.example/evye,7,200,9.1,TR,mobile,2026-01
+Granit fiyatları,https://atolye.example/granit,9,300,8.9,TR,mobile,2026-01
+Kuvars seçenekleri,https://atolye.example/kuvars,5,200,9.2,TR,mobile,2026-01

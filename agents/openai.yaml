@@ -1,4 +1,4 @@
 interface:
-  display_name: "SEO & GEO Optimizer · Studio"
-  short_description: "Her sektöre özel 3B model, animasyon, site ve SEO"
-  default_prompt: "$seo-geo-optimizer ile sektörümü ve müşteri yolculuğunu analiz et. Markama özel 3B model, kaydırma animasyonları, özgün sayfa düzeni ve SEO uyumlu içerik üret. Çalışan siteyi mobilde ve masaüstünde test et."
+  display_name: "SEO & GEO Optimizer · Studio v2"
+  short_description: "Özgün 3B siteler, SEO, Haritalar ve AI kaynak analizi"
+  default_prompt: "$seo-geo-optimizer ile markama özel 3B model, kaydırma animasyonları ve SEO uyumlu içerik üret. Siteyi mobilde ve masaüstünde test et, arama görünürlüğünü nasıl ölçeceğimi göster."
